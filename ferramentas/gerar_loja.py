@@ -212,7 +212,7 @@ home = BANNER + f'''  <section class="shop-intro">
   </div></div>
 '''
 write('', 'Copos Personalizados e Gravação a Laser em Hortolândia | PersonalizaArte',
-      'Copos, canecas e garrafas térmicas personalizados com gravação a laser em Hortolândia-SP. Escolha o modelo e a cor e peça pelo WhatsApp, a partir de 1 unidade.', home,
+      'Brindes e presentes personalizados a laser em Hortolândia-SP: copos térmicos, garrafas, taças, canetas e kits churrasco com nome ou logo. Peça pelo WhatsApp.', home,
       image='/img/banner-home.jpg', preload=BANNER_PRELOAD)
 
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'
