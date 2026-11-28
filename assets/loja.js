@@ -234,7 +234,7 @@
   const busca = $("#busca");
   if (busca) {
     const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const cards = [...document.querySelectorAll(".shop .pcard")], subs = [...document.querySelectorAll(".shop .subcat")];
+    const cards = [...document.querySelectorAll("#gravacao-laser .pcard")], subs = [...document.querySelectorAll("#gravacao-laser .subcat")];
     const abertas = new Map(subs.map(d => [d, d.open]));
     const filtrar = () => {
       const termos = norm(busca.value.trim()).split(/\s+/).filter(Boolean);
@@ -313,7 +313,7 @@ document.querySelectorAll(".pc-media").forEach(m => {
 
 /* Botão fixo: recolher / expandir todas as categorias */
 (function () {
-  const subs = [...document.querySelectorAll(".shop .subcat")];
+  const subs = [...document.querySelectorAll("#gravacao-laser .subcat")];
   const sec = document.getElementById("gravacao-laser");
   if (subs.length < 2 || !sec) return;
   const ICO_FECHAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l5-5 5 5M7 18l5-5 5 5"/></svg>';
@@ -336,4 +336,27 @@ document.querySelectorAll(".pc-media").forEach(m => {
     upd();
   });
   upd();
+})();
+
+/* Blocos da home: abre o bloco certo quando o link aponta para uma categoria (ex.: /#copos-termicos) */
+(function () {
+  const secoes = [...document.querySelectorAll("details.secao")];
+  if (!secoes.length) return;
+  const abrirHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const alvo = id && document.getElementById(id);
+    if (!alvo) return;
+    const sec = alvo.closest("details.secao");
+    if (!sec) return;
+    sec.open = true;
+    if (alvo.matches("details.subcat")) alvo.open = true;
+    requestAnimationFrame(() => alvo.scrollIntoView({ block: "start" }));
+  };
+  abrirHash();
+  addEventListener("hashchange", abrirHash);
+  // "Gravar/cortar meu produto" no carrinho leva para /#gravacao-laser
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="/#"]');
+    if (a && location.pathname === "/" && a.getAttribute("href") === "/" + location.hash) setTimeout(abrirHash, 0);
+  });
 })();

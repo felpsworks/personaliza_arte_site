@@ -7,7 +7,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://personalizaarte.com.br'
 WA = 'https://wa.me/5519981862800'
-V = '21'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
+V = '22'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
 
 data = json.load(open(os.path.join(ROOT, 'ferramentas', 'produtos.json'), encoding='utf-8'))
 base = open(os.path.join(ROOT, 'sobre', 'index.html'), encoding='utf-8').read()
@@ -153,23 +153,32 @@ STEPS = '''  <section class="band">
 
 # ---------- home ----------
 ARROW = '<svg class="sub-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
-# Na home, todas as subcategorias ficam numa única seção "Gravação a Laser"
-SECAO_HOME = 'Gravação a Laser'
-cat_sections = []
-subs_html = []
-for cat in data['categorias']:
-    for sub in cat['subcategorias']:
-        prods = [p for p in PROD if p['sub'] is sub]
-        n = len(prods)
-        subs_html.append(f'''    <details class="subcat" id="{sub['id']}" open>
-      <summary><h3>{esc(sub['nome'])}</h3>{ARROW}</summary>{f'{chr(10)}      <p class="sub-mat">Material: <b>{esc(sub["material"])}</b></p>' if sub.get('material') else ''}
-      <div class="pgrid">
-        {(chr(10) + '        ').join(card(p) for p in prods)}
-      </div>
-    </details>''')
-cat_sections.append(f'''  <section class="band shop" id="gravacao-laser">
+# Na home, as categorias ficam em dois blocos recolhidos: Gravação a Laser e Impressão 3D
+WA3D = WA + '?text=' + quote('Olá, PersonalizaArte! Quero um suporte em impressão 3D.')
+def sub_html(sub, aberto=True):
+    prods = [p for p in PROD if p['sub'] is sub]
+    if not prods:
+        return f'''      <details class="subcat sub-breve" id="{sub['id']}">
+        <summary><h3>{esc(sub['nome'])}</h3><span class="breve">Em breve</span>{ARROW}</summary>
+        <p class="breve-txt">{esc(sub.get('exemplos', ''))} <a href="{WA3D}" target="_blank" rel="noopener">Peça pelo WhatsApp</a></p>
+      </details>'''
+    return f'''      <details class="subcat" id="{sub['id']}"{' open' if aberto else ''}>
+        <summary><h3>{esc(sub['nome'])}</h3>{ARROW}</summary>{f'{chr(10)}        <p class="sub-mat">Material: <b>{esc(sub["material"])}</b></p>' if sub.get('material') else ''}
+        <div class="pgrid">
+          {(chr(10) + '          ').join(card(p) for p in prods)}
+        </div>
+      </details>'''
+subs_laser = [sub_html(sub) for cat in data['categorias'] if cat.get('secao', 'laser') == 'laser' for sub in cat['subcategorias']]
+subs_3d = [sub_html(sub) for cat in data['categorias'] if cat.get('secao') == '3d' for sub in cat['subcategorias']]
+SECAO_ARROW = ARROW.replace('class="sub-arrow"', 'class="sub-arrow secao-arrow"')
+ICO_LASER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M4.9 19.1l3.5-3.5M15.6 8.4l3.5-3.5"/><circle cx="12" cy="12" r="2.2"/></svg>'
+ICO_3D = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.5 4.9v9.8L12 21.6l-8.5-4.9V6.9z"/><path d="M12 12l8.5-5M12 12v9.6M12 12L3.5 7"/></svg>'
+cat_sections = [f'''  <section class="band shop" id="catalogo">
     <div class="in">
-      <div class="head"><div class="eyebrow">Categoria</div><h2>{SECAO_HOME}</h2></div>
+      <div class="head"><div class="eyebrow">Catálogo</div><h2>Escolha a categoria</h2></div>
+    <details class="secao" id="gravacao-laser">
+      <summary><span class="secao-ico">{ICO_LASER}</span><span class="secao-txt"><h2>Gravação a Laser</h2><small>Copos, canecas, garrafas, taças, canetas, cadernos, chaveiros e kits churrasco</small></span>{SECAO_ARROW}</summary>
+      <div class="secao-body">
       <div class="busca" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input type="search" id="busca" placeholder="Pesquisar produto…" aria-label="Pesquisar produto" autocomplete="off" enterkeyhint="search">
@@ -180,9 +189,21 @@ cat_sections.append(f'''  <section class="band shop" id="gravacao-laser">
         <small>Já possui a peça? Realizamos a gravação ou o corte a laser no seu produto.</small>
       </div>
       <p class="busca-vazio" id="busca-vazio" hidden>Nenhum produto encontrado. <a href="https://wa.me/5519981862800" target="_blank" rel="noopener">Pergunte pelo WhatsApp</a> se fazemos o que você procura.</p>
-{chr(10).join(subs_html)}
+{chr(10).join(subs_laser)}
+      </div>
+    </details>
+    <details class="secao" id="impressao-3d">
+      <summary><span class="secao-ico">{ICO_3D}</span><span class="secao-txt"><h2>Impressão 3D</h2><small>Suportes para games, escritório, casa, cozinha, ferramentas, comércio e carro</small></span>{SECAO_ARROW}</summary>
+      <div class="secao-body">
+      <div class="aviso-3d">
+        <p><b>Catálogo de suportes em montagem.</b> Precisa de um suporte agora? Mande a foto, a medida ou o link do modelo 3D pelo WhatsApp e fazemos para você.</p>
+        <a class="btn ghost" href="{WA3D}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir suporte pelo WhatsApp</a>
+      </div>
+{chr(10).join(subs_3d)}
+      </div>
+    </details>
     </div>
-  </section>''')
+  </section>''']
 home = BANNER + f'''  <section class="shop-intro">
     <div class="in">
       <div>

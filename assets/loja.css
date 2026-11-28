@@ -352,3 +352,32 @@ button.pdp-img{display:block;width:100%;padding:0;cursor:zoom-in;position:relati
 .btn-recolher svg{width:15px;height:15px}
 .btn-recolher:hover{color:var(--ink)}
 .btn-recolher:focus-visible{outline:3px solid var(--yellow-deep);outline-offset:2px;border-radius:6px}
+
+/* Blocos Gravação a Laser / Impressão 3D */
+.secao{margin-top:14px;scroll-margin-top:80px}
+.secao>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:18px;cursor:pointer;user-select:none;transition:border-color .15s,box-shadow .15s}
+.secao>summary::-webkit-details-marker{display:none}
+.secao>summary:hover{border-color:#cfccc2;box-shadow:0 8px 22px rgba(0,0,0,.06)}
+.secao>summary:focus-visible{outline:3px solid var(--yellow-deep);outline-offset:2px}
+.secao[open]>summary{border-color:var(--ink)}
+.secao-ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--yellow);color:var(--ink);display:grid;place-items:center}
+.secao-ico svg{width:26px;height:26px}
+.secao-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.secao-txt h2{margin:0;font:800 21px/1.15 var(--f-display);letter-spacing:-.01em}
+.secao-txt small{color:var(--muted);font-size:13.5px;line-height:1.35}
+.secao-arrow{width:40px;height:40px}
+.secao:not([open]) .secao-arrow{transform:rotate(-90deg)}
+.secao-body{padding-top:4px}
+.secao[open] .secao-body{animation:pa-open .2s ease-out}
+.aviso-3d{margin:16px 0 4px;padding:14px 16px;border-radius:14px;background:#fff8db;border:1px solid #f3dd85;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.aviso-3d p{margin:0;flex:1 1 280px;font-size:14.5px;line-height:1.45;color:var(--graphite)}
+.aviso-3d .btn{flex:none}
+.breve{margin-left:auto;padding:4px 10px;border-radius:999px;background:#efede6;color:var(--muted);font:700 11.5px var(--f-display);text-transform:uppercase;letter-spacing:.04em}
+.sub-breve .sub-arrow{margin-left:0}
+.breve-txt{margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.5}
+@media (min-width:721px){
+  .secao>summary{padding:20px 22px;gap:18px}
+  .secao-ico{width:56px;height:56px}
+  .secao-txt h2{font-size:26px}
+  .secao-txt small{font-size:14.5px}
+}

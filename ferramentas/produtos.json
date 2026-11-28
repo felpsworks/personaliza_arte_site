@@ -433,7 +433,8 @@
             "Brindes corporativos"
           ]
         }
-      ]
+      ],
+      "secao": "laser"
     },
     {
       "id": "tacas",
@@ -529,7 +530,8 @@
             "Bares e cervejarias"
           ]
         }
-      ]
+      ],
+      "secao": "laser"
     },
     {
       "id": "escritorio",
@@ -796,7 +798,8 @@
             "Boas-vindas"
           ]
         }
-      ]
+      ],
+      "secao": "laser"
     },
     {
       "id": "chaveiros-mdf",
@@ -916,7 +919,8 @@
             "Brindes corporativos"
           ]
         }
-      ]
+      ],
+      "secao": "laser"
     },
     {
       "id": "kit-churrasco",
@@ -1034,6 +1038,56 @@
             "Aniversários",
             "Brindes corporativos"
           ]
+        }
+      ],
+      "secao": "laser"
+    },
+    {
+      "id": "suportes-3d",
+      "nome": "Suportes em impressão 3D",
+      "secao": "3d",
+      "subcategorias": [
+        {
+          "id": "3d-games-tecnologia",
+          "nome": "Games e Tecnologia",
+          "exemplos": "Suportes para headset, controle de videogame, celular, tablet, roteador e Alexa.",
+          "produtos": []
+        },
+        {
+          "id": "3d-escritorio",
+          "nome": "Escritório",
+          "exemplos": "Porta-canetas, organizadores de mesa, suporte para monitor, webcam e cabos.",
+          "produtos": []
+        },
+        {
+          "id": "3d-casa",
+          "nome": "Casa",
+          "exemplos": "Ganchos, porta-chaves, suporte para controle remoto, secador e plantas.",
+          "produtos": []
+        },
+        {
+          "id": "3d-cozinha",
+          "nome": "Cozinha",
+          "exemplos": "Suporte para tampas, porta-esponja, cápsulas de café e organizadores de gaveta.",
+          "produtos": []
+        },
+        {
+          "id": "3d-ferramentas",
+          "nome": "Ferramentas e Oficina",
+          "exemplos": "Suporte de parede para furadeira e parafusadeira, baterias, brocas e bits.",
+          "produtos": []
+        },
+        {
+          "id": "3d-trabalho-comercio",
+          "nome": "Trabalho e Comércio",
+          "exemplos": "Display de balcão, suporte para maquininha de cartão e placa de QR Code Pix.",
+          "produtos": []
+        },
+        {
+          "id": "3d-automotivo",
+          "nome": "Automotivo",
+          "exemplos": "Suporte de celular para carro, ganchos e organizadores de banco.",
+          "produtos": []
         }
       ]
     }
