@@ -8,3 +8,7 @@
 /placa-decorativa-cantinho-do-churrasco  /  301
 /trofeu-acrilico-preto-e-dourado         /  301
 /favicon.ico                             /favicon.svg  301
+
+# Produto renomeado
+/produtos/copo-termico-taca   /produtos/copo-termico-cuia/  301
+/produtos/copo-termico-taca/  /produtos/copo-termico-cuia/  301

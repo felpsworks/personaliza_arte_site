@@ -7,7 +7,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://personalizaarte.com.br'
 WA = 'https://wa.me/5519981862800'
-V = '14'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
+V = '21'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
 
 data = json.load(open(os.path.join(ROOT, 'ferramentas', 'produtos.json'), encoding='utf-8'))
 base = open(os.path.join(ROOT, 'sobre', 'index.html'), encoding='utf-8').read()
@@ -83,11 +83,29 @@ import unicodedata
 def norm(t):
     return ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if unicodedata.category(c) != 'Mn')
 
+def selo_html(p):
+    if not p.get('selo'): return ''
+    return (f'<span class="selo-mv"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 2s.9 3.1-1.3 5.6C10.4 9.7 8 10.9 8 14.3A4 4 0 0 0 12 18.5a4 4 0 0 0 4-4.2c0-1.5-.6-2.6-1.2-3.4 2.4.8 4.2 3.2 4.2 6A7 7 0 0 1 12 22a7 7 0 0 1-7-7c0-5.8 5.6-7.4 6.8-11.2.3-.8.5-1.3 1.7-1.8z"/></svg>{esc(p["selo"])}</span>')
+
+def card_media(p):
+    gal = p.get('galeria') or []
+    if not gal: return ''
+    fotos = [(p['foto'], f'{p["nome"]} personalizado com gravação a laser')] + [tuple(x) for x in gal]
+    imgs = ''.join(
+        (img(p, 400) if i == 0 else f'<img src="/img/produtos/{f}-400.webp" width="400" height="400" alt="{esc(alt)}" loading="lazy">')
+        for i, (f, alt) in enumerate(fotos))
+    dots = ''.join(f'<i{" class=" + chr(34) + "on" + chr(34) if i == 0 else ""}></i>' for i in range(len(fotos)))
+    return (f'<div class="pc-media"><a class="pc-imglink" href="/produtos/{p["slug"]}/" tabindex="-1" aria-label="{esc(p["nome"])}">'
+            f'<div class="pc-img pc-gal">{imgs}</div></a>'
+            f'<button type="button" class="pc-nav pc-prev" aria-label="Foto anterior" hidden>‹</button>'
+            f'<button type="button" class="pc-nav pc-next" aria-label="Próxima foto">›</button>'
+            f'<span class="pc-dots" aria-hidden="true">{dots}</span></div>\n          ')
+
 def card(p):
-    busca = esc(norm(' '.join([p['nome'], p['codigo'], p['resumo'], p['sub']['nome']] + [n for n, _ in p['cores']])))
-    return f'''<article class="pcard" data-busca="{busca}">
-          <a class="pc-link" href="/produtos/{p['slug']}/">
-            <div class="pc-img">{img(p, 400)}</div>
+    busca = esc(norm(' '.join([p['nome'], p['codigo'], p['resumo'], p['sub']['nome'], p.get('busca_extra', '')] + [n for n, _ in p['cores']])))
+    return f'''<article class="pcard" data-busca="{busca}">{selo_html(p)}
+          {card_media(p)}<a class="pc-link" href="/produtos/{p['slug']}/">
+            {'' if p.get('galeria') else '<div class="pc-img">' + img(p, 400) + '</div>'}
             {swatches(p)}
             <h4>{esc(p['nome'])}</h4>
             <p>{esc(p['resumo'])}</p>
@@ -227,6 +245,25 @@ SELOS = ''.join([
     _selo('<path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/>', 'Atendimento rápido', 'Direto pelo WhatsApp'),
 ])
 
+ZOOM_ICO = '<span class="zoom-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21M11 8v6M8 11h6"/></svg></span>'
+def galeria_html(p):
+    principal = f'<button type="button" class="pdp-img" data-zoom="/img/produtos/{p["foto"]}-800.webp" aria-label="Ampliar a foto">{img(p, 800, lazy=False, sizes="(max-width:860px) 100vw, 560px")}{ZOOM_ICO}</button>'
+    gal = p.get('galeria') or []
+    if not gal:
+        return '        ' + principal
+    fotos = [(p['foto'], f'{p["nome"]} personalizado com gravação a laser', False)] + [(f, alt, True) for f, alt in gal]
+    slides, thumbs = [], []
+    for i, (f, alt, real) in enumerate(fotos):
+        lz = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
+        tag = '<span class="real">Foto real de pedido</span>' if real else ''
+        slides.append(f'<button type="button" class="pdp-img gal-slide" data-zoom="/img/produtos/{f}-800.webp" aria-label="Ampliar a foto {i + 1}">'
+                      f'<img src="/img/produtos/{f}-800.webp" srcset="/img/produtos/{f}-400.webp 400w, /img/produtos/{f}-800.webp 800w" '
+                      f'sizes="(max-width:860px) 100vw, 560px" width="800" height="800" alt="{esc(alt)}"{lz}>{tag}{ZOOM_ICO}</button>')
+        thumbs.append(f'<button type="button" class="gal-th{" on" if i == 0 else ""}" data-i="{i}" aria-label="Ver foto {i + 1}"><img src="/img/produtos/{f}-400.webp" alt="" width="64" height="64" loading="lazy"></button>')
+    return (f'        <div class="gal" data-n="{len(fotos)}"><div class="gal-track">{"".join(slides)}</div>'
+            f'<span class="gal-count"><b>1</b>/{len(fotos)}</span></div>\n'
+            f'        <div class="gal-thumbs">{"".join(thumbs)}</div>')
+
 # ---------- páginas de produto ----------
 for p in PROD:
     rel = [q for q in PROD if q['sub'] is p['sub'] and q is not p] or [q for q in PROD if q is not p][:3]
@@ -247,8 +284,8 @@ for p in PROD:
     main = f'''  <nav class="crumbs in" aria-label="Você está em"><a href="/">Início</a><span>›</span><a href="/#{p['sub']['id']}">{esc(p['sub']['nome'])}</a><span>›</span><span aria-current="page">{esc(p['nome'])}</span></nav>
   <section class="band pdp">
     <div class="in pdp-grid">
-      <div class="pdp-media">
-        <button type="button" class="pdp-img" data-zoom="/img/produtos/{p['foto']}-800.webp" aria-label="Ampliar a foto">{img(p, 800, lazy=False, sizes="(max-width:860px) 100vw, 560px")}<span class="zoom-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21M11 8v6M8 11h6"/></svg></span></button>
+      <div class="pdp-media">{selo_html(p)}
+{galeria_html(p)}
       </div>
       <div class="pdp-info" {data_attrs(p)}>
         <div class="eyebrow">{esc(p['sub']['nome'])} · Cód. {p['codigo']}</div>

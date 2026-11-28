@@ -256,15 +256,84 @@
   render();
 })();
 
-/* Zoom da foto do produto */
+/* Galeria e zoom da foto do produto */
 (function () {
-  const z = document.querySelector(".pdp-img[data-zoom]");
-  if (!z || !window.HTMLDialogElement) return;
+  const fotos = [...document.querySelectorAll(".pdp-img[data-zoom]")];
+  if (!fotos.length) return;
+  const track = document.querySelector(".gal-track");
+  const ths = [...document.querySelectorAll(".gal-th")];
+  const cnt = document.querySelector(".gal-count b");
+  if (track) {
+    const atual = () => Math.round(track.scrollLeft / track.clientWidth);
+    track.addEventListener("scroll", () => {
+      const i = atual();
+      ths.forEach((b, k) => b.classList.toggle("on", k === i));
+      if (cnt) cnt.textContent = i + 1;
+    }, { passive: true });
+    ths.forEach((b, k) => b.addEventListener("click", () => track.scrollTo({ left: k * track.clientWidth, behavior: "smooth" })));
+  }
+  if (!window.HTMLDialogElement) return;
   const dlg = document.createElement("dialog");
   dlg.className = "lb";
-  dlg.innerHTML = '<img alt=""><button type="button" aria-label="Fechar">×</button>';
+  const varias = fotos.length > 1;
+  dlg.innerHTML = '<img alt=""><button type="button" class="lb-x" aria-label="Fechar">×</button>' +
+    (varias ? '<button type="button" class="lb-nav lb-prev" aria-label="Foto anterior">‹</button><button type="button" class="lb-nav lb-next" aria-label="Próxima foto">›</button>' : "");
   document.body.appendChild(dlg);
   const im = dlg.querySelector("img");
-  z.addEventListener("click", () => { im.src = z.dataset.zoom; im.alt = (z.querySelector("img") || {}).alt || ""; dlg.showModal(); });
-  dlg.addEventListener("click", () => dlg.close());
+  let cur = 0;
+  const show = i => { cur = (i + fotos.length) % fotos.length; im.src = fotos[cur].dataset.zoom; im.alt = (fotos[cur].querySelector("img") || {}).alt || ""; };
+  fotos.forEach((f, i) => f.addEventListener("click", () => { show(i); dlg.showModal(); }));
+  dlg.addEventListener("click", e => {
+    if (e.target.closest(".lb-prev")) return show(cur - 1);
+    if (e.target.closest(".lb-next")) return show(cur + 1);
+    dlg.close();
+  });
+  dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+  let x0 = null;
+  dlg.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener("touchend", e => {
+    if (x0 === null || !varias) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+  });
+})();
+
+/* Mais fotos no card da home */
+document.querySelectorAll(".pc-media").forEach(m => {
+  const t = m.querySelector(".pc-gal"), dots = [...m.querySelectorAll(".pc-dots i")];
+  const prev = m.querySelector(".pc-prev"), next = m.querySelector(".pc-next");
+  const n = dots.length;
+  const idx = () => Math.round(t.scrollLeft / t.clientWidth);
+  const upd = () => { const i = idx(); dots.forEach((d, k) => d.classList.toggle("on", k === i)); prev.hidden = i === 0; next.hidden = i >= n - 1; };
+  t.addEventListener("scroll", upd, { passive: true });
+  const go = d => t.scrollTo({ left: (idx() + d) * t.clientWidth, behavior: "smooth" });
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+});
+
+/* Botão fixo: recolher / expandir todas as categorias */
+(function () {
+  const subs = [...document.querySelectorAll(".shop .subcat")];
+  const sec = document.getElementById("gravacao-laser");
+  if (subs.length < 2 || !sec) return;
+  const ICO_FECHAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l5-5 5 5M7 18l5-5 5 5"/></svg>';
+  const ICO_ABRIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg>';
+  const box = document.createElement("div");
+  box.className = "sub-ctrl";
+  box.innerHTML = '<button type="button" class="btn-recolher"></button>';
+  subs[0].before(box);
+  const b = box.firstChild;
+  const algumAberto = () => subs.some(s => !s.hidden && s.open);
+  const upd = () => {
+    const ab = algumAberto();
+    b.innerHTML = (ab ? ICO_FECHAR : ICO_ABRIR) + (ab ? "Recolher tudo" : "Expandir tudo");
+    b.setAttribute("aria-label", ab ? "Recolher todas as categorias" : "Expandir todas as categorias");
+  };
+  subs.forEach(s => s.addEventListener("toggle", upd));
+  b.addEventListener("click", () => {
+    const abrir = !algumAberto();
+    subs.forEach(s => { s.open = abrir; });
+    upd();
+  });
+  upd();
 })();

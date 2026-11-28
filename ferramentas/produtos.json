@@ -43,131 +43,167 @@
               "codigo": "PA-CT01",
               "slug": "copo-termico-com-abridor",
               "nome": "Copo Térmico com Abridor 473 ml",
-              "resumo": "Copo de inox com tampa que vira abridor de garrafa. O mais pedido para presente e para times.",
-              "descricao": "O copo térmico mais pedido da PersonalizaArte. Corpo de inox com acabamento colorido, 473 ml e tampa com abridor de garrafa embutido. Gravamos a laser o nome, a inicial, o escudo do time ou a logo da empresa em volta do copo.",
+              "resumo": "Copo de inox com parede dupla, 473 ml e tampa com abridor de garrafa. Mantém a bebida gelada por até 4 horas.",
+              "descricao": "O copo térmico mais pedido da PersonalizaArte. Feito em aço inox com parede dupla, tem 473 ml e mantém a bebida gelada por até 4 horas e quente por cerca de 1 hora e 30 minutos. A tampa tem abridor de garrafa embutido e deixa o copo mais prático no dia a dia, no trabalho, em passeios e eventos. Serve para água, cerveja, café, chimarrão, sucos e outras bebidas. Livre de BPA e pode ir à lava-louças. A gravação a laser fica permanente: nome, frase, escudo do time ou a logo da sua empresa.",
               "destaques": [
                 "Capacidade de 473 ml",
-                "Tampa com abridor de garrafa",
-                "Corpo de inox com acabamento colorido"
+                "Parede dupla: gelada por até 4 h e quente por até 1h30",
+                "Tampa com abridor de garrafa embutido",
+                "Livre de BPA e pode ir à lava-louças"
               ],
-              "cores": [
-                [
-                  "Pink",
-                  "#e0336f"
-                ],
-                [
-                  "Rosa",
-                  "#f08aa5"
-                ],
-                [
-                  "Preto",
-                  "#1d1e20"
-                ],
-                [
-                  "Azul",
-                  "#2350b5"
-                ],
-                [
-                  "Azul-marinho",
-                  "#1f2a4d"
-                ],
-                [
-                  "Verde-musgo",
-                  "#4f5a2e"
-                ],
-                [
-                  "Laranja",
-                  "#e5571f"
-                ],
-                [
-                  "Rosé",
-                  "#b08070"
-                ],
-                [
-                  "Vermelho",
-                  "#d8292a"
-                ]
-              ],
-              "foto": "pa-ct01",
+              "cores": "padrao",
+              "foto": "pa-ct01b",
               "specs": [
-                [
-                  "Material",
-                  "Aço inox com acabamento colorido"
-                ],
                 [
                   "Capacidade",
                   "473 ml"
                 ],
                 [
+                  "Dimensões",
+                  "9,5 cm de diâmetro × 16,5 cm de altura"
+                ],
+                [
+                  "Material",
+                  "Aço inox com parede dupla e acabamento colorido"
+                ],
+                [
+                  "Conservação da bebida",
+                  "Gelada por até 4 h · quente por até 1h30"
+                ],
+                [
                   "Tampa",
-                  "Com abridor de garrafa embutido"
+                  "Inclusa, com abridor de garrafa embutido"
+                ],
+                [
+                  "Alça",
+                  "Não"
+                ],
+                [
+                  "Livre de BPA",
+                  "Sim"
+                ],
+                [
+                  "Lava-louças",
+                  "Pode lavar"
+                ],
+                [
+                  "Micro-ondas",
+                  "Não usar"
                 ]
-              ]
+              ],
+              "busca_extra": "chopp cerveja chimarrão 473",
+              "galeria": [
+                [
+                  "pa-ct01-g1",
+                  "Copos térmicos com abridor pretos com escudo de time e nome"
+                ],
+                [
+                  "pa-ct01-g2",
+                  "Copos térmicos com abridor azuis com escudo do time de futebol, nome e número"
+                ],
+                [
+                  "pa-ct01-g3",
+                  "Copos térmicos com abridor pretos com logo de empresa"
+                ],
+                [
+                  "pa-ct01-g4",
+                  "Copos térmicos com abridor brancos gravados para festa"
+                ],
+                [
+                  "pa-ct01-g5",
+                  "Copo térmico com abridor preto gravado para festa"
+                ],
+                [
+                  "pa-ct01-g6",
+                  "Copo térmico com abridor preto com logo de serralheria"
+                ],
+                [
+                  "pa-ct01-g7",
+                  "Copo térmico com abridor branco com escudo de time e nome"
+                ],
+                [
+                  "pa-ct01-g8",
+                  "Copo térmico com abridor branco com escudo de time e nome"
+                ],
+                [
+                  "pa-ct01-g9",
+                  "Copos térmicos com abridor embalados, com escudo gravado na tampa"
+                ]
+              ],
+              "selo": "Mais vendido"
             },
             {
               "codigo": "PA-CT02",
-              "slug": "copo-termico-taca",
-              "nome": "Copo Térmico Taça",
-              "resumo": "Copo térmico em formato de taça, sem haste e com tampa. Ótimo para vinho, drinks e café.",
-              "descricao": "Copo térmico de inox em formato de taça, sem haste, com tampa e abertura para beber. Fica lindo com nome, monograma ou frase gravados a laser e é um presente que a pessoa usa todo dia.",
+              "slug": "copo-termico-cuia",
+              "nome": "Copo Térmico Cuia 350 ml com Tampa",
+              "resumo": "Copo térmico de 350 ml em aço inox, com tampa transparente. Mantém a bebida gelada por até 4 horas.",
+              "descricao": "O Copo Térmico Cuia tem 350 ml, formato arredondado que encaixa na mão e tampa transparente. Por dentro é de aço inox 304, o mesmo usado em utensílios de cozinha, e mantém a bebida gelada por até 4 horas e quente por até 1 hora. A gravação a laser fica permanente no copo: nome, frase, logo da empresa ou até um desenho feito a partir de uma foto. Muito pedido para presentes, grupos de amigos, eventos e equipes, com o nome de cada pessoa no seu copo.",
               "destaques": [
-                "Formato de taça, sem haste",
-                "Tampa com abertura para beber",
-                "Corpo de inox com acabamento colorido"
+                "Capacidade de 350 ml",
+                "Bebida gelada por até 4 h e quente por até 1 h",
+                "Aço inox 304 por dentro",
+                "Tampa transparente inclusa"
               ],
-              "cores": [
-                [
-                  "Roxo",
-                  "#5b2c8f"
-                ],
-                [
-                  "Pink",
-                  "#e2367f"
-                ],
-                [
-                  "Azul-turquesa",
-                  "#3ec4c8"
-                ],
-                [
-                  "Rosé",
-                  "#a8606a"
-                ],
-                [
-                  "Rosa",
-                  "#f29bb5"
-                ],
-                [
-                  "Azul-marinho",
-                  "#1f2747"
-                ],
-                [
-                  "Azul",
-                  "#2346a8"
-                ],
-                [
-                  "Branco",
-                  "#ffffff"
-                ],
-                [
-                  "Preto",
-                  "#1d1e20"
-                ]
-              ],
-              "foto": "pa-ct02",
+              "cores": "padrao",
+              "foto": "pa-ct02b",
               "specs": [
                 [
-                  "Material",
-                  "Aço inox com acabamento colorido"
+                  "Capacidade",
+                  "350 ml"
                 ],
                 [
-                  "Formato",
-                  "Taça sem haste"
+                  "Dimensões",
+                  "8 cm de diâmetro × 12 cm de altura"
+                ],
+                [
+                  "Material",
+                  "Aço inox 304 por dentro e aço inox 201 por fora"
+                ],
+                [
+                  "Conservação da bebida",
+                  "Gelada por até 4 h · quente por até 1 h"
                 ],
                 [
                   "Tampa",
-                  "Com abertura para beber"
+                  "Transparente, inclusa"
+                ],
+                [
+                  "Alça",
+                  "Não"
                 ]
-              ]
+              ],
+              "busca_extra": "taça cuia copo de vinho",
+              "galeria": [
+                [
+                  "pa-ct02-g1",
+                  "Copos térmicos cuia pretos gravados com logo e nome para um grupo"
+                ],
+                [
+                  "pa-ct02-g2",
+                  "Copos térmicos cuia rosa e pretos com logo e nome de cada pessoa"
+                ],
+                [
+                  "pa-ct02-g3",
+                  "Copo térmico cuia verde-claro com desenho feito a partir de foto"
+                ],
+                [
+                  "pa-ct02-g4",
+                  "Copo térmico cuia branco com logo, nome e número"
+                ],
+                [
+                  "pa-ct02-g5",
+                  "Copo térmico cuia preto com frase gravada a laser"
+                ],
+                [
+                  "pa-ct02-g6",
+                  "Copo térmico cuia rosa com borboleta e nome Daniela"
+                ],
+                [
+                  "pa-ct02-g7",
+                  "Copo térmico cuia pink com borboleta e nome Danny"
+                ]
+              ],
+              "selo": "Mais vendido"
             }
           ],
           "ideal": [
@@ -297,7 +333,8 @@
                   "Alça",
                   "Lateral"
                 ]
-              ]
+              ],
+              "selo": "Mais vendido"
             }
           ],
           "ideal": [
@@ -385,7 +422,8 @@
                   "Tampa",
                   "De rosca, com alça para carregar"
                 ]
-              ]
+              ],
+              "selo": "Mais vendido"
             }
           ],
           "ideal": [
@@ -442,7 +480,8 @@
                   "Acabamento da gravação",
                   "Fosco no vidro"
                 ]
-              ]
+              ],
+              "selo": "Mais vendido"
             },
             {
               "codigo": "PA-TA02",
@@ -674,7 +713,8 @@
                   "Detalhes",
                   "Clipe e ponta coloridos"
                 ]
-              ]
+              ],
+              "selo": "Mais vendido"
             }
           ],
           "minimo": 10,
@@ -744,7 +784,8 @@
                   "Acompanha",
                   "Caneta ecológica presa no elástico"
                 ]
-              ]
+              ],
+              "selo": "Mais vendido"
             }
           ],
           "minimo": 5,
@@ -830,7 +871,8 @@
                   "Acompanha",
                   "Argola"
                 ]
-              ]
+              ],
+              "selo": "Mais vendido"
             },
             {
               "codigo": "PA-CH03",
@@ -949,7 +991,8 @@
                   "Acompanha",
                   "Estojo com zíper e alça"
                 ]
-              ]
+              ],
+              "selo": "Mais vendido"
             },
             {
               "codigo": "PA-KC03",
