@@ -7,7 +7,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://personalizaarte.com.br'
 WA = 'https://wa.me/5519981862800'
-V = '24'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
+V = '35'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
 
 data = json.load(open(os.path.join(ROOT, 'ferramentas', 'produtos.json'), encoding='utf-8'))
 base = open(os.path.join(ROOT, 'sobre', 'index.html'), encoding='utf-8').read()
@@ -20,7 +20,7 @@ wafloat = re.search(r'<a class="wa-float".*?</a>', base, re.S).group(0)
 
 esc = lambda s: html.escape(s, quote=True)
 LOJA_HEAD = f'<link rel="stylesheet" href="/assets/loja.css?v={V}">'
-SITE_CSS = '<link rel="stylesheet" href="/assets/site.css?v=1">'
+SITE_CSS = '<link rel="stylesheet" href="/assets/site.css?v=2">'
 LOJA_JS = f'<script src="/assets/loja.js?v={V}" defer></script>'
 
 def page_head(path, title, desc, image=None, preload=''):
@@ -129,7 +129,7 @@ BF_ITEMS = ''.join(f'<div class="bf">{ICON[k]}<div><b>{t}</b><span>{s}</span></d
     ('um', 'A partir de 1 unidade', 'presente ou lote'),
     ('previa', 'Prévia antes de gravar', 'você aprova a arte'),
     ('envio', 'Retirada ou envio', 'Hortolândia e região'),
-    ('estrela', '5,0 no Google', '38 avaliações'),
+    ('estrela', '5,0 no Google', '39 avaliações'),
 ])
 # faixa em movimento: o grupo aparece duas vezes para o loop ficar contínuo (a cópia é ignorada por leitores de tela)
 BENEFITS = f'''  <section class="benefits" aria-label="Vantagens">
@@ -146,16 +146,32 @@ STEPS = '''  <section class="band">
     <div class="in">
       <div class="head"><div class="eyebrow">Como funciona</div><h2>Etapas do seu pedido</h2></div>
       <div class="steps">
-        <div class="step"><span class="n">1</span><h3>Monte o carrinho</h3><p>Escolha os modelos, as cores e a quantidade.</p></div>
-        <div class="step"><span class="n">2</span><h3>Envie pelo WhatsApp</h3><p>O pedido vai pronto. Mande também o nome, a logo ou a arte.</p></div>
-        <div class="step"><span class="n">3</span><h3>Aprove a prévia</h3><p>Você vê como a gravação vai ficar e só aprova quando gostar.</p></div>
-        <div class="step"><span class="n">4</span><h3>Gravação e entrega</h3><p>Gravamos a laser e combinamos retirada em Hortolândia ou envio.</p></div>
+        <div class="step"><span class="n">1</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></svg></span><h3>Monte o carrinho</h3><p>Escolha os modelos, as cores e a quantidade.</p></div>
+        <div class="step"><span class="n">2</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><h3>Envie pelo WhatsApp</h3><p>O pedido vai pronto. Mande também o nome, a logo ou a arte.</p></div>
+        <div class="step"><span class="n">3</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Aprove a prévia</h3><p>Você vê como a gravação vai ficar e só aprova quando gostar.</p></div>
+        <div class="step"><span class="n">4</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6"/><path d="M8.5 8h7l-1.5 4h-4z"/><path d="M12 12v4"/><path d="M5 20h14"/><path d="M8 17l-1.5 1.5M16 17l1.5 1.5M12 17v1.5"/></svg></span><h3>Gravação e entrega</h3><p>Gravamos a laser e combinamos retirada em Hortolândia ou envio.</p></div>
       </div>
     </div>
   </section>'''
 
 # ---------- home ----------
 ARROW = '<svg class="sub-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+def carrossel(secao):
+    ps = [p for p in PROD if (p['cat'].get('secao', 'laser') == secao)]
+    item = lambda p, hide: (f'<span class="cr-item"><img src="/img/produtos/{p["foto"]}-400.webp" width="400" height="400" '
+                            f'alt="{"" if hide else esc(p["nome"])}" loading="lazy"><small>{esc(p["nome"])}</small></span>')
+    g1 = ''.join(item(p, False) for p in ps)
+    g2 = ''.join(item(p, True) for p in ps)
+    return (f'<span class="cr" style="--n:{len(ps)}"><span class="cr-track"><span class="cr-group">{g1}</span>'
+            f'<span class="cr-group" aria-hidden="true">{g2}</span></span></span>')
+PARC = [('paulinia', 'Festa do Peão de Paulínia'), ('monteiro', "Barbearia Monteir'O"), ('martinrea', 'Martinrea Honsel'),
+        ('dantas', 'Dantas Materiais para Construção'), ('panobianco', 'Panobianco Academia'), ('anhanguera', 'Anhanguera'),
+        ('jn-pisos', 'JN Pisos')]
+PARCEIROS = ("  <section class=\"parceiros\">\n    <div class=\"in\">\n"
+             "      <p class=\"parc-tit\">Marcas que já confiaram na PersonalizaArte</p>\n"
+             "      <ul class=\"parc-lista\">"
+             + ''.join(f'<li><img src="/img/parceiros/{f}.webp" alt="{esc(n)}" loading="lazy"></li>' for f, n in PARC)
+             + "</ul>\n    </div>\n  </section>")
 # Na home, as categorias ficam em dois blocos recolhidos: Gravação a Laser e Impressão 3D
 WA3D = WA + '?text=' + quote('Olá, PersonalizaArte! Quero um suporte em impressão 3D.')
 def sub_html(sub, aberto=True):
@@ -180,7 +196,7 @@ cat_sections = [f'''  <section class="band shop" id="catalogo">
     <div class="in">
       <div class="head"><div class="eyebrow">Catálogo</div><h2>Escolha a categoria</h2></div>
     <details class="secao" id="gravacao-laser">
-      <summary><span class="secao-foto"><img src="/img/cat-laser-240.webp" srcset="/img/cat-laser-240.webp 240w, /img/cat-laser-480.webp 480w" sizes="(max-width:720px) 112px, 200px" width="480" height="480" alt="Copo térmico preto sendo gravado a laser com a logo da PersonalizaArte" loading="lazy"></span><span class="secao-txt"><h2>Gravação a Laser</h2><small>Copos, canecas, garrafas, taças, canetas, cadernos, chaveiros e kits churrasco</small></span>{SECAO_ARROW}</summary>
+      <summary><span class="secao-top"><h2>Gravação a Laser</h2><span class="ver-prod"><span class="vp-a">Ver produtos</span><span class="vp-f">Ocultar produtos</span>{SECAO_ARROW}</span></span>{carrossel("laser")}</summary>
       <div class="secao-body">
       <div class="busca" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -196,12 +212,8 @@ cat_sections = [f'''  <section class="band shop" id="catalogo">
       </div>
     </details>
     <details class="secao" id="impressao-3d">
-      <summary><span class="secao-foto"><img src="/img/cat-3d-240.webp" srcset="/img/cat-3d-240.webp 240w, /img/cat-3d-480.webp 480w" sizes="(max-width:720px) 112px, 200px" width="480" height="480" alt="Suporte de controle de videogame impresso em 3D na impressora" loading="lazy"></span><span class="secao-txt"><h2>Impressão 3D</h2><small>Suportes para games, escritório, casa, cozinha, ferramentas, comércio e carro</small></span>{SECAO_ARROW}</summary>
+      <summary><span class="secao-top"><h2>Impressão 3D</h2><span class="ver-prod"><span class="vp-a">Ver produtos</span><span class="vp-f">Ocultar produtos</span>{SECAO_ARROW}</span></span>{carrossel("3d")}</summary>
       <div class="secao-body">
-      <div class="aviso-3d">
-        <p><b>Catálogo de suportes em montagem.</b> Precisa de um suporte agora? Mande a foto, a medida ou o link do modelo 3D pelo WhatsApp e fazemos para você.</p>
-        <a class="btn ghost" href="{WA3D}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir suporte pelo WhatsApp</a>
-      </div>
 {chr(10).join(subs_3d)}
       </div>
     </details>
@@ -216,42 +228,23 @@ home = BANNER + f'''  <section class="shop-intro">
     </div>
   </section>
 
-{BENEFITS}
 
 {(chr(10) + chr(10)).join(cat_sections)}
 
 {STEPS}
 
-  <section class="niches">
-    <div class="in">
-      <div class="head"><div class="eyebrow">Também fazemos</div><h2>Outras formas de personalizar</h2></div>
-      <div class="niche-grid">
-        <a class="niche n-laser" href="/brindes-corporativos/">
-          <div class="niche-photo"><img src="/img/lote.webp" alt="Pedido de brindes corporativos com dezenas de copos térmicos embalados" loading="lazy" style="object-position:50% 70%"></div>
-          <div class="niche-body">
-            <span class="niche-tag">Para empresas</span>
-            <h3>Brindes corporativos</h3>
-            <p>Copos, canecas e garrafas com a logo da empresa, do time ou do evento. Do lote pequeno ao pedido grande.</p>
-            <span class="go">Ver brindes corporativos <i>→</i></span>
-          </div>
-        </a>
-        <a class="niche n-3d" href="/impressao-3d/">
-          <div class="niche-photo"><img src="/img/porta-3d.webp" alt="Porta-canetas hexagonal, vaso geométrico, engrenagem e luminária espiral brancos impressos em 3D" loading="lazy"></div>
-          <div class="niche-body">
-            <span class="niche-tag">Laboratório 02</span>
-            <h3>Impressão 3D</h3>
-            <p>Peças decorativas, utilitárias e chaveiros impressos em 3D na cor que você escolher, incluindo a Linha Fitness com nome.</p>
-            <span class="go">Ver impressão 3D <i>→</i></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-  <div class="home-strip"><div class="in">
-    <div><strong><span class="stars" aria-hidden="true">★★★★★</span> 5,0</strong> · 38 avaliações no Google</div>
-    <div><strong>Hortolândia, SP</strong> · retirada no local ou envio para Campinas, Sumaré, Indaiatuba, Monte Mor e Nova Odessa</div>
-    <div><strong>Você aprova antes</strong> · prévia de toda personalização</div>
+{BENEFITS}
+  <div class="home-strip"><div class="in strip-nota">
+    <a class="g-nota" href="https://www.google.com/maps/search/?api=1&amp;query=Personaliza+Arte+Hortol%C3%A2ndia" target="_blank" rel="noopener" aria-label="Nota 5,0 no Google com 39 avaliações. Ver avaliações no Google">
+      <span class="g-logo" aria-hidden="true"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></span>
+      <span class="g-num">5,0</span>
+      <span class="g-stars" aria-hidden="true">★★★★★</span>
+      <span class="g-txt">39 avaliações no Google</span>
+      <span class="g-ver">Ver avaliações ›</span>
+    </a>
   </div></div>
+
+{PARCEIROS}
 '''
 write('', 'Copos Personalizados e Gravação a Laser em Hortolândia | PersonalizaArte',
       'Brindes e presentes personalizados a laser em Hortolândia-SP: copos térmicos, garrafas, taças, canetas e kits churrasco com nome ou logo. Peça pelo WhatsApp.', home,
@@ -298,10 +291,10 @@ STEPS_3D = """  <section class="band">
     <div class="in">
       <div class="head"><div class="eyebrow">Como funciona</div><h2>Etapas do seu pedido</h2></div>
       <div class="steps">
-        <div class="step"><span class="n">1</span><h3>Monte o carrinho</h3><p>Escolha os suportes, as cores e a quantidade.</p></div>
-        <div class="step"><span class="n">2</span><h3>Envie pelo WhatsApp</h3><p>O pedido vai pronto. Confirmamos a cor e o prazo.</p></div>
-        <div class="step"><span class="n">3</span><h3>Impressão 3D</h3><p>Imprimimos a peça sob encomenda na cor escolhida.</p></div>
-        <div class="step"><span class="n">4</span><h3>Retirada ou envio</h3><p>Retire em Hortolândia ou receba em casa.</p></div>
+        <div class="step"><span class="n">1</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></svg></span><h3>Monte o carrinho</h3><p>Escolha os suportes, as cores e a quantidade.</p></div>
+        <div class="step"><span class="n">2</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><h3>Envie pelo WhatsApp</h3><p>O pedido vai pronto. Confirmamos a cor e o prazo.</p></div>
+        <div class="step"><span class="n">3</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.5 4.9v9.8L12 21.6l-8.5-4.9V6.9z"/><path d="M12 12l8.5-5M12 12v9.6M12 12L3.5 7"/></svg></span><h3>Impressão 3D</h3><p>Imprimimos a peça sob encomenda na cor escolhida.</p></div>
+        <div class="step"><span class="n">4</span><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span><h3>Retirada ou envio</h3><p>Retire em Hortolândia ou receba em casa.</p></div>
       </div>
     </div>
   </section>"""
@@ -333,7 +326,7 @@ for p in PROD:
       <div class="pdp-info" {data_attrs(p)}>
         <div class="eyebrow">{esc(p['sub']['nome'])} · Cód. {p['codigo']}</div>
         <h1>{esc(p['nome'])}</h1>
-        <p class="pdp-rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>5,0</b> no Google · 38 avaliações</p>
+        <p class="pdp-rate"><span class="stars" aria-hidden="true">★★★★★</span> <b>5,0</b> no Google · 39 avaliações</p>
         <p class="pdp-desc">{esc(p['resumo'])}</p>
         <fieldset class="cores"><legend>Cor: <b class="cor-nome">{esc(p['cores'][0][0])}</b></legend>{cores}</fieldset>
         <div class="qtd-row">

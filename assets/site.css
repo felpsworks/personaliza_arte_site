@@ -395,3 +395,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px} footer nav a{text-decoratio
 .rel-links a{display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-weight:600;text-decoration:none;color:var(--ink)}
 .rel-links a:hover{border-color:var(--ink)}
 .more-3d{margin-top:22px;color:var(--muted)}
+
+/* Contato só com o quadro de informações */
+.contact-so .in{display:flex!important;flex-direction:column;align-items:center;gap:14px}
+.contact-so .card-contact{width:100%;max-width:560px}
+.contact-so .contact-tit .eyebrow{margin:0}
+.card-contact .horas{line-height:1.6}
