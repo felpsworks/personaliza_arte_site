@@ -58,6 +58,15 @@
   const open = () => { lastFocus = document.activeElement; bg.hidden = drawer.hidden = false; document.documentElement.classList.add("cart-open"); $("#cart-x").focus(); };
   const close = () => { bg.hidden = drawer.hidden = true; document.documentElement.classList.remove("cart-open"); if (lastFocus) lastFocus.focus(); };
   fab.onclick = open; $(".mb-cart").onclick = open; bg.onclick = close; $("#cart-x").onclick = close;
+  // carrinho no cabeçalho (todas as páginas)
+  const topIn = document.querySelector(".top .in");
+  if (topIn && !topIn.querySelector(".hdr-cart")) {
+    const hb = document.createElement("button");
+    hb.type = "button"; hb.className = "hdr-cart"; hb.setAttribute("aria-label", "Abrir carrinho");
+    hb.innerHTML = `${ICON}<span class="hc-txt">Carrinho</span><b class="cart-n" hidden>0</b>`;
+    hb.onclick = open;
+    topIn.appendChild(hb);
+  }
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !drawer.hidden) close(); });
 
   // --- anexos ---
@@ -167,7 +176,7 @@
     const d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = t;
     document.body.appendChild(d); setTimeout(() => d.remove(), 2200);
   }
-  function pulse() { document.querySelectorAll(".cart-fab,.mb-cart").forEach(b => { b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); }); }
+  function pulse() { document.querySelectorAll(".hdr-cart,.mb-cart").forEach(b => { b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); }); }
   function add(p, cor, qtd) {
     qtd = Math.max(qtd, p.min || 1);
     const c = load(), k = c.findIndex(x => x.codigo === p.codigo && x.cor === cor);

@@ -7,7 +7,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://personalizaarte.com.br'
 WA = 'https://wa.me/5519981862800'
-V = '36'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
+V = '40'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
 
 data = json.load(open(os.path.join(ROOT, 'ferramentas', 'produtos.json'), encoding='utf-8'))
 base = open(os.path.join(ROOT, 'sobre', 'index.html'), encoding='utf-8').read()
@@ -16,7 +16,7 @@ head = base[:base.index('</head>')]
 shell_top = base[base.index('<body>') + len('<body>'):base.index('</header>') + len('</header>')]
 contact = base[base.index('<!-- ============ CONTATO'):base.index('</main>')]
 footer = open(os.path.join(ROOT, 'ferramentas', 'rodape.html'), encoding='utf-8').read().strip()
-wafloat = re.search(r'<a class="wa-float".*?</a>', base, re.S).group(0)
+wafloat = ''  # botão flutuante do WhatsApp removido
 
 esc = lambda s: html.escape(s, quote=True)
 LOJA_HEAD = f'<link rel="stylesheet" href="/assets/loja.css?v={V}">'
@@ -392,6 +392,7 @@ for dirpath, _, files in os.walk(ROOT):
             s = s.replace(SITE_CSS, SITE_CSS + '\n' + LOJA_HEAD, 1)
         if '/assets/loja.js' not in s:
             s = s.replace('</body>', LOJA_JS + '\n</body>', 1)
+        s = re.sub(r'\n*<a class="wa-float".*?</a>\n*', '\n\n', s, count=1, flags=re.S)
         # rodapé: tira o depoimento que tinha ficado solto depois do </main> e coloca o rodapé do site
         s = re.sub(r'(</main>\s*)<footer><span class="av">.*?</footer>\s*', r'\1', s, count=1, flags=re.S)
         if '<!-- RODAPE -->' in s:
