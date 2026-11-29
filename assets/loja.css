@@ -381,3 +381,12 @@ button.pdp-img{display:block;width:100%;padding:0;cursor:zoom-in;position:relati
   .secao-txt h2{font-size:26px}
   .secao-txt small{font-size:14.5px}
 }
+/* Foto de cada categoria nos blocos da home */
+.secao>summary{padding:10px 14px 10px 10px}
+.secao-foto{flex:none;width:112px;height:112px;border-radius:12px;overflow:hidden;background:#e9e7e1}
+.secao-foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.secao>summary:hover .secao-foto img{transform:scale(1.05)}
+@media (min-width:721px){
+  .secao>summary{padding:14px 22px 14px 14px;gap:24px}
+  .secao-foto{width:200px;height:200px;border-radius:14px}
+}

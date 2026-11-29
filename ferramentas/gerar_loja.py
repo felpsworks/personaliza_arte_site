@@ -7,7 +7,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://personalizaarte.com.br'
 WA = 'https://wa.me/5519981862800'
-V = '22'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
+V = '24'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
 
 data = json.load(open(os.path.join(ROOT, 'ferramentas', 'produtos.json'), encoding='utf-8'))
 base = open(os.path.join(ROOT, 'sobre', 'index.html'), encoding='utf-8').read()
@@ -58,11 +58,14 @@ for cat in data['categorias']:
             if p['cores'] == 'padrao': p['cores'] = data['cores_padrao']
             p['sub'] = sub; p['cat'] = cat; p['min'] = sub.get('minimo', 1); PROD.append(p)
 
+def is3d(p):
+    return p['cat'].get('secao') == '3d'
+
 def img(p, w, cls='', lazy=True, sizes=None):
     a = f' loading="lazy"' if lazy else ' fetchpriority="high"'
     srcset = f'/img/produtos/{p["foto"]}-400.webp 400w, /img/produtos/{p["foto"]}-800.webp 800w'
     return (f'<img src="/img/produtos/{p["foto"]}-{w}.webp" srcset="{srcset}" sizes="{sizes or "(max-width:600px) 50vw, 300px"}" '
-            f'width="800" height="800" alt="{esc(p["nome"])} personalizado com gravação a laser"{a}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>')
+            f'width="800" height="800" alt="{esc(p["nome"])} {'impresso em 3D' if is3d(p) else 'personalizado com gravação a laser'}"{a}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>')
 
 def swatches(p, max_n=9):
     s = ''.join(f'<i style="--c:{hx}" title="{esc(n)}"></i>' for n, hx in p['cores'][:max_n])
@@ -90,7 +93,7 @@ def selo_html(p):
 def card_media(p):
     gal = p.get('galeria') or []
     if not gal: return ''
-    fotos = [(p['foto'], f'{p["nome"]} personalizado com gravação a laser')] + [tuple(x) for x in gal]
+    fotos = [(p['foto'], f'{p["nome"]} {"impresso em 3D" if is3d(p) else "personalizado com gravação a laser"}')] + [(x[0], x[1]) for x in gal]
     imgs = ''.join(
         (img(p, 400) if i == 0 else f'<img src="/img/produtos/{f}-400.webp" width="400" height="400" alt="{esc(alt)}" loading="lazy">')
         for i, (f, alt) in enumerate(fotos))
@@ -177,7 +180,7 @@ cat_sections = [f'''  <section class="band shop" id="catalogo">
     <div class="in">
       <div class="head"><div class="eyebrow">Catálogo</div><h2>Escolha a categoria</h2></div>
     <details class="secao" id="gravacao-laser">
-      <summary><span class="secao-ico">{ICO_LASER}</span><span class="secao-txt"><h2>Gravação a Laser</h2><small>Copos, canecas, garrafas, taças, canetas, cadernos, chaveiros e kits churrasco</small></span>{SECAO_ARROW}</summary>
+      <summary><span class="secao-foto"><img src="/img/cat-laser-240.webp" srcset="/img/cat-laser-240.webp 240w, /img/cat-laser-480.webp 480w" sizes="(max-width:720px) 112px, 200px" width="480" height="480" alt="Copo térmico preto sendo gravado a laser com a logo da PersonalizaArte" loading="lazy"></span><span class="secao-txt"><h2>Gravação a Laser</h2><small>Copos, canecas, garrafas, taças, canetas, cadernos, chaveiros e kits churrasco</small></span>{SECAO_ARROW}</summary>
       <div class="secao-body">
       <div class="busca" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -193,7 +196,7 @@ cat_sections = [f'''  <section class="band shop" id="catalogo">
       </div>
     </details>
     <details class="secao" id="impressao-3d">
-      <summary><span class="secao-ico">{ICO_3D}</span><span class="secao-txt"><h2>Impressão 3D</h2><small>Suportes para games, escritório, casa, cozinha, ferramentas, comércio e carro</small></span>{SECAO_ARROW}</summary>
+      <summary><span class="secao-foto"><img src="/img/cat-3d-240.webp" srcset="/img/cat-3d-240.webp 240w, /img/cat-3d-480.webp 480w" sizes="(max-width:720px) 112px, 200px" width="480" height="480" alt="Suporte de controle de videogame impresso em 3D na impressora" loading="lazy"></span><span class="secao-txt"><h2>Impressão 3D</h2><small>Suportes para games, escritório, casa, cozinha, ferramentas, comércio e carro</small></span>{SECAO_ARROW}</summary>
       <div class="secao-body">
       <div class="aviso-3d">
         <p><b>Catálogo de suportes em montagem.</b> Precisa de um suporte agora? Mande a foto, a medida ou o link do modelo 3D pelo WhatsApp e fazemos para você.</p>
@@ -272,11 +275,11 @@ def galeria_html(p):
     gal = p.get('galeria') or []
     if not gal:
         return '        ' + principal
-    fotos = [(p['foto'], f'{p["nome"]} personalizado com gravação a laser', False)] + [(f, alt, True) for f, alt in gal]
+    fotos = [(p['foto'], f'{p["nome"]} {"impresso em 3D" if is3d(p) else "personalizado com gravação a laser"}', '')] + [(x[0], x[1], x[2] if len(x) > 2 else 'Foto real de pedido') for x in gal]
     slides, thumbs = [], []
     for i, (f, alt, real) in enumerate(fotos):
         lz = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
-        tag = '<span class="real">Foto real de pedido</span>' if real else ''
+        tag = f'<span class="real">{real}</span>' if real else ''
         slides.append(f'<button type="button" class="pdp-img gal-slide" data-zoom="/img/produtos/{f}-800.webp" aria-label="Ampliar a foto {i + 1}">'
                       f'<img src="/img/produtos/{f}-800.webp" srcset="/img/produtos/{f}-400.webp 400w, /img/produtos/{f}-800.webp 800w" '
                       f'sizes="(max-width:860px) 100vw, 560px" width="800" height="800" alt="{esc(alt)}"{lz}>{tag}{ZOOM_ICO}</button>')
@@ -285,9 +288,27 @@ def galeria_html(p):
             f'<span class="gal-count"><b>1</b>/{len(fotos)}</span></div>\n'
             f'        <div class="gal-thumbs">{"".join(thumbs)}</div>')
 
+SELOS_3D = ''.join([
+    _selo('<path d="M12 2l8.5 4.9v9.8L12 21.6l-8.5-4.9V6.9z"/><path d="M12 12l8.5-5M12 12v9.6M12 12L3.5 7"/>', 'Impressão 3D', 'Feito sob encomenda'),
+    _selo('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/>', 'Escolha a cor', 'Opções de filamento'),
+    _selo('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', 'Hortolândia-SP', 'Retirada ou envio'),
+    _selo('<path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/>', 'Atendimento rápido', 'Direto pelo WhatsApp'),
+])
+STEPS_3D = """  <section class="band">
+    <div class="in">
+      <div class="head"><div class="eyebrow">Como funciona</div><h2>Etapas do seu pedido</h2></div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Monte o carrinho</h3><p>Escolha os suportes, as cores e a quantidade.</p></div>
+        <div class="step"><span class="n">2</span><h3>Envie pelo WhatsApp</h3><p>O pedido vai pronto. Confirmamos a cor e o prazo.</p></div>
+        <div class="step"><span class="n">3</span><h3>Impressão 3D</h3><p>Imprimimos a peça sob encomenda na cor escolhida.</p></div>
+        <div class="step"><span class="n">4</span><h3>Retirada ou envio</h3><p>Retire em Hortolândia ou receba em casa.</p></div>
+      </div>
+    </div>
+  </section>"""
+
 # ---------- páginas de produto ----------
 for p in PROD:
-    rel = [q for q in PROD if q['sub'] is p['sub'] and q is not p] or [q for q in PROD if q is not p][:3]
+    rel = [q for q in PROD if q['sub'] is p['sub'] and q is not p] or [q for q in PROD if q is not p and is3d(q) == is3d(p)][:3]
     if len(rel) < 3: rel += [q for q in PROD if q is not p and q not in rel][:3 - len(rel)]
     cores = ''.join(
         f'<label class="cor"><input type="radio" name="cor" value="{esc(n)}"{" checked" if i == 0 else ""}><i style="--c:{hx}"></i><span>{esc(n)}</span></label>'
@@ -300,7 +321,8 @@ for p in PROD:
     cor_txt = esc(p['cores'][0][0]) if ncor == 1 else f'{ncor} opções: ' + esc(', '.join(n for n, _ in p['cores']))
     rows = ([['Código', p['codigo']], ['Categoria', p['sub']['nome']]] + p.get('specs', [])
             + [['Cores', None], ['Pedido mínimo', '1 unidade' if p['min'] == 1 else f"{p['min']} unidades"],
-               ['Personalização', 'Gravação a laser de nome, logo, frase ou data'], ['Prévia da arte', 'Sim, você aprova antes de gravar']])
+               *([['Fabricação', 'Impressão 3D sob encomenda em Hortolândia-SP']] if is3d(p) else
+                 [['Personalização', 'Gravação a laser de nome, logo, frase ou data'], ['Prévia da arte', 'Sim, você aprova antes de gravar']])])
     specs = ''.join(f'<tr><th scope="row">{esc(k)}</th><td>{cor_txt if v is None else esc(v)}</td></tr>' for k, v in rows)
     main = f'''  <nav class="crumbs in" aria-label="Você está em"><a href="/">Início</a><span>›</span><a href="/#{p['sub']['id']}">{esc(p['sub']['nome'])}</a><span>›</span><span aria-current="page">{esc(p['nome'])}</span></nav>
   <section class="band pdp">
@@ -322,7 +344,7 @@ for p in PROD:
           <button type="button" class="btn primary big pdp-add">Adicionar ao carrinho</button>
           <a class="btn ghost pdp-wa" href="{WA}?text={quote(msg)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Tirar dúvida no WhatsApp</a>
         </div>
-        <ul class="selos">{SELOS}</ul>
+        <ul class="selos">{SELOS_3D if is3d(p) else SELOS}</ul>
       </div>
     </div>
   </section>
@@ -335,8 +357,7 @@ for p in PROD:
         <ul class="det-list">{destaques}</ul>
         <h3>Ideal para</h3>
         <div class="chips">{ideal}</div>
-        <h3>O que podemos gravar</h3>
-        <div class="chips">{gravar}</div>
+{'' if is3d(p) else '        <h3>O que podemos gravar</h3>' + chr(10) + '        <div class="chips">' + gravar + '</div>'}
       </div>
       <div class="det-spec">
         <h2>Especificações</h2>
@@ -345,7 +366,7 @@ for p in PROD:
     </div>
   </section>
 
-{STEPS}
+{STEPS_3D if is3d(p) else STEPS}
 
   <section class="band shop">
     <div class="in">
@@ -359,8 +380,11 @@ for p in PROD:
     fem = p['nome'].split()[0] in ('Caneca', 'Garrafa', 'Caneta', 'Taça')
     adj = 'Personalizada' if fem else 'Personalizado'
     titulo = p['nome'] if 'personalizad' in p['nome'].lower() else f"{p['nome']} {adj}"
-    write(f'produtos/{p["slug"]}/', f'{titulo} | PersonalizaArte',
-          f'{titulo if titulo != p["nome"] or "personalizad" in p["nome"].lower() else p["nome"]} com gravação a laser em Hortolândia. {p["resumo"]} Cód. {p["codigo"]}, {min_txt(p)}.',
+    if is3d(p):
+        titulo, desc_meta = f"{p['nome']} Impresso em 3D", f"{p['nome']} impresso em 3D em Hortolândia-SP. {p['resumo']} Cód. {p['codigo']}, {min_txt(p)}."
+    else:
+        desc_meta = f'{titulo if titulo != p["nome"] or "personalizad" in p["nome"].lower() else p["nome"]} com gravação a laser em Hortolândia. {p["resumo"]} Cód. {p["codigo"]}, {min_txt(p)}.'
+    write(f'produtos/{p["slug"]}/', f'{titulo} | PersonalizaArte', desc_meta,
           main, image=f'/img/produtos/{p["foto"]}-800.webp')
 
 # ---------- carrinho em todas as páginas ----------
