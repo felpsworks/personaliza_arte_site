@@ -401,3 +401,28 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px} footer nav a{text-decoratio
 .contact-so .card-contact{width:100%;max-width:560px}
 .contact-so .contact-tit .eyebrow{margin:0}
 .card-contact .horas{line-height:1.6}
+
+/* Rodapé do site */
+.site-foot{background:var(--ink);color:#c9cbcf;font-size:14px;line-height:1.55}
+.site-foot a{color:#c9cbcf;text-decoration:none}
+.site-foot a:hover{color:#fff}
+.site-foot .sf-grid{display:grid;grid-template-columns:1fr;gap:28px;padding-block:40px 28px}
+.site-foot .logo b{color:#fff}.site-foot .logo small{color:#9a9da3}
+.sf-marca p{margin:14px 0 16px;max-width:34ch}
+.sf-redes{display:flex;gap:10px}
+.sf-redes a{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;transition:background .15s}
+.sf-redes a:hover{background:var(--yellow);color:var(--ink)}
+.sf-redes svg{width:20px;height:20px}
+.sf-col{display:flex;flex-direction:column;gap:8px}
+.sf-col h3{margin:0 0 4px;color:#fff;font:700 15px var(--f-display)}
+.sf-col p{margin:0 0 6px}
+.sf-confia{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-block:18px;border-top:1px solid rgba(255,255,255,.12)}
+.sf-pag{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sf-tit{color:#fff;font:600 13px var(--f-display);margin-right:4px}
+.sf-chip{padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:12.5px;color:#e6e7e9}
+.sf-nf{display:inline-flex;align-items:center;gap:8px;color:#fff;font:600 13.5px var(--f-display)}
+.sf-nf svg{width:20px;height:20px;color:var(--yellow)}
+.sf-legal{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:16px 22px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:#9a9da3}
+@media (min-width:721px){.site-foot .sf-grid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding-block:52px 36px}}
+@media (max-width:720px){.site-foot{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
+.site-foot .sf-grid{align-items:start;justify-content:normal}

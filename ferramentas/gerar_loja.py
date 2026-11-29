@@ -7,7 +7,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://personalizaarte.com.br'
 WA = 'https://wa.me/5519981862800'
-V = '35'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
+V = '36'  # versão de loja.css / loja.js (aumente ao alterar esses arquivos)
 
 data = json.load(open(os.path.join(ROOT, 'ferramentas', 'produtos.json'), encoding='utf-8'))
 base = open(os.path.join(ROOT, 'sobre', 'index.html'), encoding='utf-8').read()
@@ -15,12 +15,12 @@ base = open(os.path.join(ROOT, 'sobre', 'index.html'), encoding='utf-8').read()
 head = base[:base.index('</head>')]
 shell_top = base[base.index('<body>') + len('<body>'):base.index('</header>') + len('</header>')]
 contact = base[base.index('<!-- ============ CONTATO'):base.index('</main>')]
-footer = re.search(r'\n<footer>.*?</footer>', base, re.S).group(0).strip()
+footer = open(os.path.join(ROOT, 'ferramentas', 'rodape.html'), encoding='utf-8').read().strip()
 wafloat = re.search(r'<a class="wa-float".*?</a>', base, re.S).group(0)
 
 esc = lambda s: html.escape(s, quote=True)
 LOJA_HEAD = f'<link rel="stylesheet" href="/assets/loja.css?v={V}">'
-SITE_CSS = '<link rel="stylesheet" href="/assets/site.css?v=2">'
+SITE_CSS = '<link rel="stylesheet" href="/assets/site.css?v=4">'
 LOJA_JS = f'<script src="/assets/loja.js?v={V}" defer></script>'
 
 def page_head(path, title, desc, image=None, preload=''):
@@ -392,7 +392,13 @@ for dirpath, _, files in os.walk(ROOT):
             s = s.replace(SITE_CSS, SITE_CSS + '\n' + LOJA_HEAD, 1)
         if '/assets/loja.js' not in s:
             s = s.replace('</body>', LOJA_JS + '\n</body>', 1)
-        if s != o: open(f, 'w', encoding='utf-8', newline='').write(s); print('carrinho em', os.path.relpath(f, ROOT))
+        # rodapé: tira o depoimento que tinha ficado solto depois do </main> e coloca o rodapé do site
+        s = re.sub(r'(</main>\s*)<footer><span class="av">.*?</footer>\s*', r'\1', s, count=1, flags=re.S)
+        if '<!-- RODAPE -->' in s:
+            s = re.sub(r'<!-- RODAPE -->.*?<!-- /RODAPE -->', lambda m: footer, s, count=1, flags=re.S)
+        elif '</main>' in s:
+            s = s.replace('</main>', '</main>\n\n' + footer, 1)
+        if s != o: open(f, 'w', encoding='utf-8', newline='').write(s); print('atualizado', os.path.relpath(f, ROOT))
 
 # ---------- sitemap ----------
 urls = ['', 'copos-personalizados/', 'brindes-corporativos/', 'gravacao-a-laser/', 'impressao-3d/', 'sobre/', 'orcamento/'] + [f'produtos/{p["slug"]}/' for p in PROD]
